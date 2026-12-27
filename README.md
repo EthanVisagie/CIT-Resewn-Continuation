@@ -42,7 +42,7 @@ Choose the file for your loader. Each link below opens the corresponding version
 | Minecraft | Fabric | NeoForge | Development |
 | --- | --- | --- | --- |
 | 26.4, 26.4.1 | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/3oJgqfpg) | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/Kgod7Zjj) | Current · `main` |
-| 26.3 | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/iBhWTHTr) | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/fVuWdeBD) | Maintenance · `port/26.3` |
+| 26.3 | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/LVXHkpqo) | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/fVuWdeBD) | Maintenance · `port/26.3` |
 | 26.2 | [Release](https://modrinth.com/mod/cit-resewn-continuation/version/VftogBGR) | — | Maintenance · `port/26.2` |
 | 26.1 – 26.1.2 | [Release](https://modrinth.com/mod/cit-resewn-continuation/version/wwFXSCaw) | — | Maintenance · `port/26.1.x` |
 | 1.21.11 | [Release](https://modrinth.com/mod/cit-resewn-continuation/version/euCUBM7p) | [Beta](https://modrinth.com/mod/cit-resewn-continuation/version/5uqgGJWW) | Legacy |
