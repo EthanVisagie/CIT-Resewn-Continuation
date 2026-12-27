@@ -3,6 +3,7 @@ package shcm.shsupercm.fabric.citresewn.defaults.mixin.types.enchantment;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.Model;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import shcm.shsupercm.fabric.citresewn.cit.CIT;
 import shcm.shsupercm.fabric.citresewn.cit.CITContext;
@@ -40,13 +42,23 @@ public class EquipmentRendererMixin {
         return matches.isEmpty() || matches.stream().anyMatch(cit -> cit.type.useGlint);
     }
 
+    /**
+     * Vanilla's own counter is out of scope at the end of the method on NeoForge, so follow the submitted layers instead.
+     */
+    @ModifyArg(method = RENDER_LAYERS, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;order(I)Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;"))
+    private int citresewn$trackOrder(int order, @Share("nextOrder") LocalIntRef nextOrder) {
+        nextOrder.set(order + 1);
+        return order;
+    }
+
     @Inject(method = RENDER_LAYERS, at = @At("TAIL"))
     private <S> void citresewn$submitGlints(EquipmentClientInfo.LayerType layerType, ResourceKey<?> assetKey,
             Model<S> model, S state, ItemStack stack, PoseStack matrices, SubmitNodeCollector queue,
             int light, Identifier texture, int outlineColor, int order, CallbackInfo ci,
-            @Local(name = "nextOrder") int nextOrder, @Share("glints") LocalRef<List<CIT<TypeEnchantment>>> glints) {
+            @Share("nextOrder") LocalIntRef submittedOrder, @Share("glints") LocalRef<List<CIT<TypeEnchantment>>> glints) {
         List<CIT<TypeEnchantment>> matches = glints.get();
-        if (matches == null || nextOrder == order)
+        int nextOrder = submittedOrder.get();
+        if (matches == null || nextOrder <= order) // No visible layers to put a glint on.
             return;
 
         for (CIT<TypeEnchantment> cit : matches)
