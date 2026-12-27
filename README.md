@@ -29,7 +29,7 @@ https://github.com/EthanVisagie/CIT-Resewn-Continuation/releases
 For Minecraft `26.3`, choose one jar for your loader.
 
 - NeoForge beta - `citresewn-continuation-neoforge-1.2.2-fork.17+26.3.jar`
-- Fabric beta - `citresewn-continuation-1.2.2-fork.14+26.3.jar`
+- Fabric beta - `citresewn-continuation-1.2.2-fork.18+26.3.jar`
 
 Both jars include Defaults.
 
