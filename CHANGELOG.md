@@ -22,6 +22,18 @@ NeoForge beta for Minecraft 26.4 and 26.4.1. One jar supports both versions.
 * Updated custom enchantment glints on items and worn armor for the reworked 26.4 rendering pipeline.
 * Fixed a crash with Improved Transparency enabled when an item display in the world showed an item with a custom enchantment glint.
 
+## 1.2.2-fork.17+26.3
+
+NeoForge beta for Minecraft 26.3.
+
+### What's new
+
+* NeoForge is now supported on 26.3, including custom item models, armor, elytra and enchantment glints.
+* Includes these fixes made since the 26.3 Fabric beta:
+  * Rules that match a name, lore or custom data can now override a server-supplied `item_model`. General rules still respect the server's model.
+  * Fixed a crash with Improved Transparency enabled when an item display in the world showed an item with a custom enchantment glint.
+  * Fixed a crash ("Components not bound yet") when another mod draws an item before a world has loaded, such as on the title screen. Thanks to Wyvest for the fix.
+
 ## 1.2.2-fork.14+26.3
 
 ### What's New and Fixed

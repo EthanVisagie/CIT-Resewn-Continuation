@@ -16,7 +16,7 @@ Use JDK 25. Run the Gradle wrapper from the repository root.
 ./gradlew buildActive :neoforge:build
 ```
 
-On Windows use `.\gradlew.bat buildActive :neoforge:build`. Fabric jars appear in `versions/26.4.1/build/libs/` and NeoForge jars in `neoforge/build/libs/`. Install the main jar for one loader. The sources and standalone Defaults jars are development artifacts.
+On Windows use `.\gradlew.bat buildActive :neoforge:build`. Fabric jars appear in `versions/26.4.1/build/libs/` and NeoForge jars in `neoforge/build/libs/`. The `port/26.3` branch builds both loaders with the same command. Install the main jar for one loader. The sources and standalone Defaults jars are development artifacts.
 
 ## Submit a change
 
